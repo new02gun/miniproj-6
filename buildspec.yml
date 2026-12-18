@@ -1,0 +1,27 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      java: corretto17
+      nodejs: 22
+  pre_build:
+    commands:
+      - chmod +x backend/gradlew
+      - npm ci
+  build:
+    commands:
+      # 백엔드: 테스트 + 실행 jar 생성
+      - cd backend && ./gradlew test bootJar && cd ..
+      # 프론트: dist 생성
+      - npm run build
+  post_build:
+    commands:
+      - mkdir -p deploy/backend deploy/frontend
+      - cp $(ls backend/build/libs/*.jar | grep -v plain) deploy/backend/app.jar
+      - cp -r dist/. deploy/frontend/
+
+artifacts:
+  base-directory: deploy
+  files:
+    - '**/*'
