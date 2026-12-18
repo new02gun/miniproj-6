@@ -6,7 +6,7 @@ import BookCreate from './components/BookCreate'
 import BookEdit from './components/BookEdit'
 import AiCover from './components/AiCover'
 
-const API_URL = 'http://localhost:8080/books'
+const API_URL = '/api/books'
 const BOOKS_PER_PAGE = 8
 const getErrorMessage = async (response, fallbackMessage) => {
   try {
