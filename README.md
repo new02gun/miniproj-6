@@ -1,4 +1,4 @@
-# 📚 Bookworm — AI 표지 생성 도서 관리 시스템
+# 📚 Bookworm — AI 표지 생성 도서 관리 시스템---------
 
 > **KT AIVLE School 10기 | AI 04-06반 12조 | 미니프로젝트 4·5차 — Frontend / Backend 통합 프로젝트**
 >
