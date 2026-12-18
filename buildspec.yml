@@ -1,0 +1,30 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      java: corretto17
+      nodejs: 22
+  build:
+    commands:
+      - echo "=== Backend test & build ==="
+      - cd backend && chmod +x gradlew && ./gradlew test bootJar --no-daemon && cd ..
+      - echo "=== Frontend build ==="
+      - npm ci && npm run build
+  post_build:
+    commands:
+      - mv dist web
+      - mkdir -p dist/app dist/web
+      - cp backend/build/libs/*-SNAPSHOT.jar dist/app/bookapp.jar
+      - cp -r web/* dist/web/
+
+reports:
+  backend-tests:
+    files:
+      - 'backend/build/test-results/test/*.xml'
+    file-format: JUNITXML
+
+artifacts:
+  base-directory: dist
+  files:
+    - '**/*'
